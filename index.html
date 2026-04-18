@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Китай — География и Икономика</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #9B1C1C;
+    --red-light: #C53030;
+    --gold: #B7791F;
+    --gold-light: #ECC94B;
+    --cream: #FDF8F0;
+    --dark: #1A0E0E;
+    --dark2: #2D1B1B;
+    --mid: #6B4C4C;
+    --text: #2D1B1B;
+    --muted: #7A5C5C;
+    --border: rgba(155,28,28,0.15);
+    --bg-section: #FDF4EB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(26,14,14,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(183,121,31,0.3);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(155,28,28,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(183,121,31,0.10) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(183,121,31,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(183,121,31,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(183,121,31,0.4);
+    padding: 0.35rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-hanzi {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(183,121,31,0.4);
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 1px solid rgba(183,121,31,0.5);
+    border-bottom: 1px solid rgba(183,121,31,0.5);
+    transform: rotate(45deg);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    margin: 0;
+  }
+
+  .section-wrapper {
+    background: var(--bg-section);
+  }
+
+  .section-wrapper:nth-child(even) {
+    background: var(--cream);
+  }
+
+  .section-num {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--dark);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--red);
+    display: inline-block;
+  }
+
+  .section-lead {
+    font-size: 1.15rem;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+    font-family: 'Noto Serif', serif;
+  }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text);
+  }
+
+  .section-body p { margin-bottom: 1.2rem; }
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* LAYOUT GRIDS */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    padding: 1.5rem;
+    border-radius: 2px;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Noto Serif', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* DATA ROWS */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+  }
+
+  .data-table tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 0.9rem 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .data-table td:first-child {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    width: 40%;
+    font-weight: 500;
+  }
+
+  .data-table td:last-child {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  /* HIGHLIGHT BOXES */
+  .highlight-box {
+    background: var(--dark);
+    color: #fff;
+    padding: 2rem 2.5rem;
+    border-left: 4px solid var(--gold);
+    margin: 2rem 0;
+  }
+
+  .highlight-box p {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .highlight-box strong {
+    color: var(--gold-light);
+  }
+
+  /* STAT STRIP */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--dark);
+    margin: 3rem 0;
+    border: 1px solid rgba(183,121,31,0.2);
+  }
+
+  .stat-item {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(183,121,31,0.15);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Noto Serif', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* MAP SVG */
+  .map-container {
+    background: var(--dark);
+    border: 1px solid rgba(183,121,31,0.2);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+  }
+
+  /* BORDER LIST */
+  .border-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .border-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+
+  .border-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .border-country {
+    font-weight: 500;
+    color: var(--dark);
+    min-width: 120px;
+  }
+
+  .border-km {
+    color: var(--gold);
+    font-family: 'Noto Serif', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-left: auto;
+  }
+
+  /* CLIMATE BANDS */
+  .climate-bands {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .climate-band {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .climate-color {
+    width: 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .climate-info {
+    flex: 1;
+  }
+
+  .climate-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .climate-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ECONOMY BARS */
+  .econ-bar-wrap {
+    margin-top: 2rem;
+  }
+
+  .econ-bar-row {
+    margin-bottom: 1.2rem;
+  }
+
+  .econ-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .econ-bar-pct {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .econ-bar-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .econ-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    border-top: 1px solid rgba(183,121,31,0.2);
+  }
+
+  footer span {
+    color: var(--gold);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .three-col { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">中国 · Китай</div>
+  <ul class="nav-links">
+    <li><a href="#location">Положение</a></li>
+    <li><a href="#territory">Територия</a></li>
+    <li><a href="#borders">Граници</a></li>
+    <li><a href="#relief">Релеф</a></li>
+    <li><a href="#climate">Климат</a></li>
+    <li><a href="#waters">Води</a></li>
+    <li><a href="#economy">Икономика</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Географски преглед</div>
+    <div class="hero-hanzi">中国</div>
+    <h1 class="hero-title">Китай</h1>
+    <p class="hero-subtitle">Народна Република · Азия · Изток</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">9.6 млн</span>
+        <span class="hero-stat-label">кв. км площ</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">1.4 млрд</span>
+        <span class="hero-stat-label">население</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">14</span>
+        <span class="hero-stat-label">съседни държави</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">#2</span>
+        <span class="hero-stat-label">икономика в света</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Превъртете</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- SECTION 1: GEOGRAPHICAL LOCATION -->
+<div class="section-wrapper" id="location">
+  <section class="fade-in">
+    <span class="section-num">01 / Географско положение</span>
+    <h2 class="section-title">Географско положение</h2>
+    <div class="two-col">
+      <div>
+        <p class="section-lead">Китай заема огромна територия вИзточна и Централна Азия, простираща се от Тихоокеанското крайбрежие до сърцето на Евразийския континент.</p>
+        <div class="section-body">
+          <p>Народна Република Китай се намира в <strong>Източна Азия</strong>, между 18° и 53° северна ширина и между 73° и 135°източна дължина. Страната граничи с Тихия океан на изток и простира се дълбоко в азиатския континент на запад.</p>
+          <p>Китай е третата по площ държава в света след Русия и Канада. Страната обхваща почти целия източен дял на азиатския континент и е съпоставима по размер с цяла Европа.</p>
+          <p>Крайните точки на страната са: на север — река Хейлундзян (53°31′ с.ш.), на юг — рифът Цзенмуданьша в Южнокитайско море (3°51′ с.ш.), на изток — сливането на реките Хейлундзян и Усули (135°05′ и.д.), на запад — Памир (73°40′ и.д.).</p>
+        </div>
+      </div>
+      <div>
+        <table class="data-table">
+          <tr>
+            <td>Континент</td>
+            <td>Азия</td>
+          </tr>
+          <tr>
+            <td>Регион</td>
+            <td>Източна и Централна Азия</td>
+          </tr>
+          <tr>
+            <td>Столица</td>
+            <td>Пекин (北京)</td>
+          </tr>
+          <tr>
+            <td>Сев. ширина</td>
+            <td>18° — 53° N</td>
+          </tr>
+          <tr>
+            <td>Изт. дължина</td>
+            <td>73° — 135° E</td>
+          </tr>
+          <tr>
+            <td>Часови зони</td>
+            <td>Официално UTC+8</td>
+          </tr>
+          <tr>
+            <td>Излаз на море</td>
+            <td>Тихи океан (изток)</td>
+          </tr>
+          <tr>
+            <td>Крайбрежие</td>
+            <td>~14 500 km</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 2: TERRITORY -->
+<div class="section-wrapper" id="territory">
+  <section class="fade-in">
+    <span class="section-num">02 / Територия</span>
+    <h2 class="section-title">Територия</h2>
+    <p class="section-lead">С площ от около 9,6 милиона квадратни километра Китай е третата по-голяма държава в света по суша.</p>
+
+    <div class="stat-strip">
+      <div class="stat-item">
+        <span class="stat-num">9.6</span>
+        <span class="stat-label">млн кв.км обща площ</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">9.3</span>
+        <span class="stat-label">млн кв.км суша</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">270 000</span>
+        <span class="stat-label">кв.км вътр. води</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">34</span>
+        <span class="stat-label">административни единици</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="section-body">
+        <p>Китайската територия се простира от замръзналите тундри на Маньчжурия на север до тропическите острови на Южнокитайско море на юг. От запад на изток страната обхваща планинските масиви на Памир и Тибет до плодородните низини по Тихоокеанското крайбрежие.</p>
+        <p>Административно страната е разделена на <strong>23 провинции</strong>, 5 автономни района (включително Тибет и Синдзян), 4 града с пряко управление (Пекин, Шанхай, Тяндзин и Чунцин) и 2 специални административни района — Хонконг и Макао.</p>
+        <p>Китай претендира и за остров Тайван, считайки го за своя 23-та провинция, въпреки че Тайван функционира като самоуправляваща се единица.</p>
+      </div>
+      <div>
+        <div class="highlight-box">
+          <p>Китай е <strong>третата по-голяма страна в света</strong> по суша — след Русия и Канада. Площта му е приблизително равна на площта на цяла Европа и около 7% от сухоземната повърхност на Земята.</p>
+        </div>
+        <div class="three-col" style="margin-top: 1.5rem;">
+          <div class="card">
+            <span class="card-icon">🏔️</span>
+            <div class="card-title">Тибет</div>
+            <div class="card-text">Автономен район, "покривът на света"</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">🏜️</span>
+            <div class="card-title">Синдзян</div>
+            <div class="card-text">Най-голям автономен район</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">🌊</span>
+            <div class="card-title">Хайнан</div>
+            <div class="card-text">Тропически остров провинция</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 3: BORDERS -->
+<div class="section-wrapper" id="borders">
+  <section class="fade-in">
+    <span class="section-num">03 / Граници</span>
+    <h2 class="section-title">Граници</h2>
+    <p class="section-lead">Китай граничи с 14 държави по суша — повече от всяка друга страна в света, и с множество морски съседи.</p>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-family: 'Noto Serif', serif; margin-bottom: 1rem; color: var(--dark);">Сухоземни граници</h3>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem;">Обща дължина: ~22 457 km</p>
+        <ul class="border-list">
+          <li><div class="border-dot"></div><span class="border-country">Русия</span><span style="color: var(--muted); font-size:0.85rem;">Север / Изток</span><span class="border-km">~4 209 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Монголия</span><span style="color: var(--muted); font-size:0.85rem;">Север</span><span class="border-km">~4 677 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Индия</span><span style="color: var(--muted); font-size:0.85rem;">Юг</span><span class="border-km">~3 380 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Казахстан</span><span style="color: var(--muted); font-size:0.85rem;">Запад</span><span class="border-km">~1 765 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Мианмар</span><span style="color: var(--muted); font-size:0.85rem;">Юг</span><span class="border-km">~2 185 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Виетнам</span><span style="color: var(--muted); font-size:0.85rem;">Юг</span><span class="border-km">~1 281 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Непал</span><span style="color: var(--muted); font-size:0.85rem;">Юг</span><span class="border-km">~1 389 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Лаос</span><span style="color: var(--muted); font-size:0.85rem;">Юг</span><span class="border-km">~475 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Северна Корея</span><span style="color: var(--muted); font-size:0.85rem;">Изток</span><span class="border-km">~1 416 km</span></li>
+          <li><div class="border-dot"></div><span class="border-country">Пакистан, Бутан, Афганистан, Тадж., Кирг.</span><span class="border-km">останалите</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family: 'Noto Serif', serif; margin-bottom: 1rem; color: var(--dark);">Морски граници</h3>
+        <div class="section-body">
+          <p>На изток и юг Китай е измиван от три основни морета:</p>
+        </div>
+        <div class="three-col" style="margin-top:1rem; grid-template-columns: 1fr;">
+          <div class="card">
+            <div class="card-title">🌊 Жълто море</div>
+            <div class="card-text">Между Китай и Корейския полуостров. Относително плитко, богато на риба.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌊 Източнокитайско море</div>
+            <div class="card-text">Към Япония и Тайван. Спорни острови Дяою/Сенкаку.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌊 Южнокитайско море</div>
+            <div class="card-text">Стратегически важен воден път. Спорни острови с няколко държави.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 4: RELIEF -->
+<div class="section-wrapper" id="relief">
+  <section class="fade-in">
+    <span class="section-num">04 / Релеф</span>
+    <h2 class="section-title">Релеф</h2>
+    <p class="section-lead">Релефът на Китай е изключително разнообразен — от най-високия връх на Земята до обширни низини и пустинни плата.</p>
+
+    <div class="highlight-box">
+      <p>Китай се характеризира с <strong>стъпаловиден релеф</strong>, намаляващ от запад на изток: от Тибетското плато (средна височина ~4 500 м) през планини и плата (1 000–2 000 м) до крайбрежните низини и делти близо до морското равнище.</p>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <span class="card-icon">🏔️</span>
+        <div class="card-title">Тибетско плато</div>
+        <div class="card-text">Средна ел. 4 000–5 000 м. Наречено "покривът на света". Изворът на Яндзъ, Хуанхъ и Меконг. Хималаите на юг — с Еверест (8 849 м).</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏜️</span>
+        <div class="card-title">Пустини и плата</div>
+        <div class="card-text">Пустинята Гоби на север, пустинята Такламакан в Синдзян — втората по-голяма подвижна пясъчна пустиня в света. Льосовото плато в центъра.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌾</span>
+        <div class="card-title">Низини и равнини</div>
+        <div class="card-text">Великата китайска равнина на изток — гъсто населена, плодородна. Делтата на Яндзъ и Хуанхъ — основни земеделски зони.</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top: 3rem;">
+      <div class="section-body">
+        <p><strong>Планини</strong> заемат около 33% от територията. Основни планински системи са Хималаите и Каракорум на юг, Тиеншан и Куньлун на запад, Циньлин в центъра и Маньчжурските планини на север.</p>
+        <p>Наличието на три стъпала в релефа обуславя посоката на реките — от запад на изток, към Тихия океан.</p>
+        <p>Китай е сеизмично активна страна. Земетресения са чести в провинции Съчуан, Юннан и Синдзян.</p>
+      </div>
+      <table class="data-table">
+        <tr><td>Най-висок връх</td><td>Еверест (8 849 м)</td></tr>
+        <tr><td>Най-ниска точка</td><td>Торфанска депресия (−154 м)</td></tr>
+        <tr><td>Планини и хълмове</td><td>~67% от територията</td></tr>
+        <tr><td>Низини</td><td>~33% от територията</td></tr>
+        <tr><td>Средна ел. на страната</td><td>~1 840 м</td></tr>
+        <tr><td>Средна ел. Тибет</td><td>~4 500 м</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 5: CLIMATE -->
+<div class="section-wrapper" id="climate">
+  <section class="fade-in">
+    <span class="section-num">05 / Климат</span>
+    <h2 class="section-title">Климат</h2>
+    <p class="section-lead">Климатът на Китай е изключително разнообразен поради огромната площ на страната — от субарктически на север до тропически на юг.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="climate-bands">
+          <div class="climate-band">
+            <div class="climate-color" style="background: #1A6B8A;"></div>
+            <div class="climate-info">
+              <div class="climate-name">Умерен континентален</div>
+              <div class="climate-desc">Студени зими, горещо лято. Маньчжурия и Вътрешна Монголия. Температури до −40°C през зимата.</div>
+            </div>
+          </div>
+          <div class="climate-band">
+            <div class="climate-color" style="background: #2D8A4E;"></div>
+            <div class="climate-info">
+              <div class="climate-name">Умерен мусонен</div>
+              <div class="climate-desc">Хуанхъ и Янцзъ долина. Четири ясни сезона, лятна мусонна дъждовност.</div>
+            </div>
+          </div>
+          <div class="climate-band">
+            <div class="climate-color" style="background: #D4730A;"></div>
+            <div class="climate-info">
+              <div class="climate-name">Субтропичен мусонен</div>
+              <div class="climate-desc">Южен Китай. Горещо влажно лято, мека зима. Над 1 500 mm валежи годишно.</div>
+            </div>
+          </div>
+          <div class="climate-band">
+            <div class="climate-color" style="background: #9B1C1C;"></div>
+            <div class="climate-info">
+              <div class="climate-name">Тропически</div>
+              <div class="climate-desc">Хайнан и крайния юг. Без зима, чести тайфуни, годишни валежи над 2 000 mm.</div>
+            </div>
+          </div>
+          <div class="climate-band">
+            <div class="climate-color" style="background: #8B6914;"></div>
+            <div class="climate-info">
+              <div class="climate-name">Пустинен и сухоконтинентален</div>
+              <div class="climate-desc">Синдзян и Гоби. Много малко валежи, резки денонощни температурни разлики.</div>
+            </div>
+          </div>
+          <div class="climate-band">
+            <div class="climate-color" style="background: #6B4C9B;"></div>
+            <div class="climate-info">
+              <div class="climate-name">Алпийски (Тибет)</div>
+              <div class="climate-desc">Сурови зими, кратко лято. Студено, слабо валежно, силна слънчева радиация.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Основният климатообразуващ фактор за Китай е <strong>мусонната циркулация</strong>. Летният мусон от Тихия и Индийския океан донася дъждове в по-голямата част от страната. Зимният мусон носи студен и сух въздух от Сибир.</p>
+        <p>Валежите намаляват рязко от изток на запад: крайбрежните райони получават над 2 000 мм годишно, докато вътрешните пустини — под 50 мм.</p>
+        <p><strong>Тайфуни</strong> засягат редовно южното и югоизточното крайбрежие между юли и октомври и причиняват значителни щети.</p>
+        <p>Климатичните промени водят до засиляване на екстремните явления — по-чести наводнения в речните долини и разширяване на опустиняването на север и запад.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 6: WATERS -->
+<div class="section-wrapper" id="waters">
+  <section class="fade-in">
+    <span class="section-num">06 / Води</span>
+    <h2 class="section-title">Води</h2>
+    <p class="section-lead">Китай разполага с изключително богата речна и езерна мрежа — страната е дом на едни от най-дългите реки в света.</p>
+
+    <div class="three-col">
+      <div class="card">
+        <span class="card-icon">🌊</span>
+        <div class="card-title">Яндзъ (Чанджиан)</div>
+        <div class="card-text">6 300 km — третата най-дълга река в света. Извира в Тибет, влива се в Тихия океан при Шанхай. Язовир "Три клисури" — най-голямата ВЕЦ.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🟡</span>
+        <div class="card-title">Хуанхъ (Жълтата река)</div>
+        <div class="card-text">5 464 km — "майката на китайската цивилизация". Извира в Тибет. Носи огромни количества льосов утайки, оцветяващи водата.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">💧</span>
+        <div class="card-title">Перлена река (Джужиан)</div>
+        <div class="card-text">2 197 km. Тече в Южен Китай. Делтата й — около Гуанджоу — е един от най-гъсто населените региони в света.</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top: 3rem;">
+      <div class="section-body">
+        <p>Китай е богат на водни ресурси — страната притежава <strong>6-то място по запаси от прясна вода</strong> в света, но заради огромното население разполага с малко вода на глава от населението.</p>
+        <p>Голям брой реки текат на изток и се вливат в Тихия океан — Яндзъ, Хуанхъ, Амур (Хейлундзян). Само малка част от реките в Синдзян и Тибет са безотточни или текат към Индийския океан.</p>
+        <p><strong>Великият канал</strong> (Да Юнхъ) — с дължина 1 794 km — е най-дългият изкуствен канал в света, свързващ Пекин с Ханджоу. Той е изграден преди повече от 2 500 години.</p>
+        <p>Основните езера са Дунтин, Поянху и Тайху в централен и южен Китай. Много езера на Тибетското плато са солени.</p>
+      </div>
+      <div>
+        <table class="data-table">
+          <tr><td>Яндзъ (Чанджиан)</td><td>6 300 km</td></tr>
+          <tr><td>Хуанхъ</td><td>5 464 km</td></tr>
+          <tr><td>Меконг (горна)</td><td>4 350 km общо</td></tr>
+          <tr><td>Амур (Хейлундзян)</td><td>4 444 km</td></tr>
+          <tr><td>Перлена река</td><td>2 197 km</td></tr>
+          <tr><td>Великият канал</td><td>1 794 km</td></tr>
+          <tr><td>Езеро Цинхай</td><td>4 317 кв.км — най-голямото</td></tr>
+          <tr><td>Водноел. мощности</td><td>№1 в света по инсталирана мощност</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 7: ECONOMY -->
+<div class="section-wrapper" id="economy">
+  <section class="fade-in">
+    <span class="section-num">07 / Икономика</span>
+    <h2 class="section-title">Икономика</h2>
+    <p class="section-lead">Китай е втората по-голяма икономика в света и водещ световен търговски партньор, изминала пътя от аграрна страна до глобална индустриална сила за по-малко от 50 години.</p>
+
+    <div class="stat-strip">
+      <div class="stat-item">
+        <span class="stat-num">~18.5</span>
+        <span class="stat-label">трлн. USD БВП (2024)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">#1</span>
+        <span class="stat-label">търговска нация</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">~5%</span>
+        <span class="stat-label">годишен растеж</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">~28%</span>
+        <span class="stat-label">от световното производство</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-family: 'Noto Serif', serif; color: var(--dark); margin-bottom: 1rem;">Структура на БВП</h3>
+        <div class="econ-bar-wrap">
+          <div class="econ-bar-row">
+            <div class="econ-bar-label"><span>Промишленост и строителство</span><span class="econ-bar-pct">39%</span></div>
+            <div class="econ-bar-track"><div class="econ-bar-fill" style="width: 39%;"></div></div>
+          </div>
+          <div class="econ-bar-row">
+            <div class="econ-bar-label"><span>Услуги и търговия</span><span class="econ-bar-pct">54%</span></div>
+            <div class="econ-bar-track"><div class="econ-bar-fill" style="width: 54%;"></div></div>
+          </div>
+          <div class="econ-bar-row">
+            <div class="econ-bar-label"><span>Земеделие</span><span class="econ-bar-pct">7%</span></div>
+            <div class="econ-bar-track"><div class="econ-bar-fill" style="width: 7%;"></div></div>
+          </div>
+        </div>
+
+        <h3 style="font-family: 'Noto Serif', serif; color: var(--dark); margin: 2rem 0 1rem;">Водещи индустрии</h3>
+        <div class="three-col" style="grid-template-columns: 1fr 1fr;">
+          <div class="card"><div class="card-title">⚡ Електроника</div><div class="card-text">Водещ производител на смартфони, компютри и полупроводници</div></div>
+          <div class="card"><div class="card-title">🚗 Автомобили</div><div class="card-text">Най-голям пазар и производител на ел. автомобили в света</div></div>
+          <div class="card"><div class="card-title">🏗️ Стомана</div><div class="card-text">~50% от световното производство на стомана</div></div>
+          <div class="card"><div class="card-title">🌞 ВЕИ</div><div class="card-text">Лидер в слънчева и вятърна енергия</div></div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Китай е провел реформи и отваряне на икономиката от 1978 г. насам, трансформирайки се от централно планова в <strong>социалистическа пазарна икономика</strong>. Политиката "Реформи и отваряне" на Дън Сяопин постига безпрецедентен икономически ръст.</p>
+        <p>Страната е <strong>световна фабрика</strong> — произвежда около 28% от световната промишлена продукция. Основни износни стоки са: електроника, машини, текстил и облекло, стомана.</p>
+        <p>Инициативата <strong>"Пояс и път"</strong> (Belt and Road Initiative) свързва Китай с Европа, Африка и Азия чрез инфраструктурни проекти на стойност трилиони долари в над 140 страни.</p>
+        <p>Основни търговски партньори са: <strong>САЩ, ЕС, АСЕАН, Япония и Южна Корея</strong>. Китай е главен кредитор на много развиващи се страни.</p>
+        <p>Предизвикателства: застаряване на населението, имотна криза, търговска война с САЩ и зависимост от износа.</p>
+
+        <table class="data-table" style="margin-top: 1.5rem;">
+          <tr><td>БВП (номинален)</td><td>~18.5 трлн. USD (2024)</td></tr>
+          <tr><td>БВП на глава</td><td>~13 000 USD</td></tr>
+          <tr><td>Износ</td><td>~3.4 трлн. USD годишно</td></tr>
+          <tr><td>Валута</td><td>Юан (CNY / 人民币)</td></tr>
+          <tr><td>Безработица</td><td>~5.5%</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>中国 · <span>Народна Република Китай</span> · Географски и икономически преглед</p>
+  <p style="margin-top: 0.5rem; font-size: 0.7rem;">Образователен материал · Данните са приблизителни и базирани на публично достъпна информация</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
